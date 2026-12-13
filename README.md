@@ -61,6 +61,8 @@ Gemini-VibeStudio-v3/
 
 ## 快速开始（从源码运行）
 
+> **免安装开箱即用**：若不想配置 Node/Electron 开发依赖，也可直接从 GitHub Releases 下载已打包好的脱敏通用分发包 `Gemini-VibeStudio-v3-share.zip`（解压到纯英文目录 → 双击 `Init-Environment.bat` → 双击 `Gemini-VibeStudio.exe`）。
+
 ### 环境要求
 - **操作系统**：Windows 10 / 11（64 位）
 - **Python**：3.10 或更高版本（需包含 `venv` 模块）

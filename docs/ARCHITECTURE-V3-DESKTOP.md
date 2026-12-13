@@ -95,9 +95,11 @@ Gemini-VibeStudio-v3/
 ├─ mcp/                               # core_coder / core_exec / ext_office 及可扩展自定义本地 Python MCP
 ├─ proxy/  launcher/                  # 33006 Proxy、33007 控制中心后端
 ├─ runtime/rtk.exe
-├─ config/  docs/  prompts/  skills/agent-handoff/  scripts/  tests/
+├─ config/                             # studio.example.json / mcp-registry.example.json 开源模板与通用策略（paths.py / render_config.py / dashboard_server.py / doctor.ps1 缺失时自动初始化且不覆盖已有配置）
+├─ docs/  prompts/  skills/agent-handoff/  scripts/  tests/
 ├─ Start-VibeStudio-v3.bat / .ps1 / .vbs   # 开发态启动入口
-└─ .agent-handoff/                    # 本工程自身交接单、记忆与任务清单
+├─ .gitignore  LICENSE  README.md     # 通配白名单 .gitignore（隔离本机配置/私有扩展/运行态）与 MIT 协议
+└─ .agent-handoff/                    # 本工程自身交接单、记忆与任务清单（已在 .gitignore 排除）
 ```
 
 ---
@@ -119,6 +121,6 @@ Gemini-VibeStudio-v3/
 - `npm run verify:e2e`：Antigravity / WorkBuddy / VS Code ↔ Gemini-VibeStudio 3.0 双模式双向交接、多项目按文件所属 `matched.alias` / 当前会话 `workspaceAlias` 导入优先级、超长 `HANDOFF.md` 显式补读提示、Python `core_coder` 多端技能与安装脚本验证
 - `npm run verify:electron-e2e`：真实 Electron 45 窗口真人点击 E2E（S1–S7 全覆盖剪贴板、双视图交接、斜杠/`@` 菜单、导出/导入、右侧抽屉展开底栏不碰撞与文件预览、设置中心全部 5 页及弹窗、`Ctrl+K` 命令面板与 S2/S4/S5 几何防回归断言）
 - `npm run verify:fullstack`：全栈 VibeCoding 7 阶段实战（前后端改码/回滚、SQLite 读写与 MCP JSON 注册、构建/单测修复与 Java 编译、Git 提交/checkpoint/风控、后台服务启停/端口/HTTP、`chrome-devtools-mcp` 无头浏览器 DOM/Console/截图、`ext-agy-memory` 直连黑板与交接）
-- `npm run build:share`：生成通用脱敏压缩包 `dist/Gemini-VibeStudio-v3-share.zip`（含 `scanShareContentRedlines` 脱敏自检）
+- `npm run build:share`：生成通用脱敏压缩包 `dist/Gemini-VibeStudio-v3-share.zip`（含 `scanShareContentRedlines` 脱敏自检；支持通过可选本地 `config/share-sanitize.local.json`（已被 `.gitignore` 忽略）扩展私有目录/MCP/文本脱敏规则，且在缺少本地 `studio.json`/`mcp-registry.json` 时自动回退 `*.example.json` 模板）
 
 后端测试（项目根目录，使用 `.venv`）：`.\.venv\Scripts\python.exe tests\test_dashboard.py`、`.\.venv\Scripts\python.exe tests\test_suite.py`。
