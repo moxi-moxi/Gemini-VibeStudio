@@ -1,0 +1,214 @@
+/*
+ * Gemini Dark 素色视觉融合（纯 Token 驱动 · 零套娃边框 · 零布局破坏）
+ * 严格对标 #1e1e1e / #252526 / #303031 低调灰阶
+ * 仅在 https://gemini.google.com 域名下由主进程安全注入，认证域 100% 零注入
+ */
+
+:root:has(chat-window, chat-window-content, input-container, rich-textarea, zero-state, modular-zero-state, .zero-state-container),
+:root:has(chat-window, chat-window-content, input-container, rich-textarea, zero-state, modular-zero-state, .zero-state-container) :is(body, .dark-theme, .light-theme, [data-theme='dark'], [data-theme='light']) {
+  color-scheme: dark !important;
+
+  /* Material / Gemini 单连字符核心色彩 Token */
+  --gem-sys-color-background: #1e1e1e !important;
+  --gem-sys-color-surface: #1e1e1e !important;
+  --gem-sys-color-surface-dim: #181818 !important;
+  --gem-sys-color-surface-bright: #2d2d30 !important;
+  --gem-sys-color-surface-container-lowest: #181818 !important;
+  --gem-sys-color-surface-container-low: #252526 !important;
+  --gem-sys-color-surface-container: #252526 !important;
+  --gem-sys-color-surface-container-high: #2d2d30 !important;
+  --gem-sys-color-surface-container-highest: #37373d !important;
+  --gem-sys-color-on-surface: #cccccc !important;
+  --gem-sys-color-on-surface-variant: #969696 !important;
+  --gem-sys-color-primary: #c8cbd0 !important;
+  --gem-sys-color-on-primary: #1e1e1e !important;
+  --gem-sys-color-primary-container: rgba(255, 255, 255, 0.1) !important;
+  --gem-sys-color-on-primary-container: #e4e4e4 !important;
+  --gem-sys-color-outline: #3c3c3c !important;
+  --gem-sys-color-outline-variant: #303031 !important;
+
+  /* Gemini 新版双连字符色彩 Token */
+  --gem-sys-color--background: #1e1e1e !important;
+  --gem-sys-color--surface: #1e1e1e !important;
+  --gem-sys-color--surface-dim: #181818 !important;
+  --gem-sys-color--surface-bright: #2d2d30 !important;
+  --gem-sys-color--surface-container-lowest: #181818 !important;
+  --gem-sys-color--surface-container-low: #252526 !important;
+  --gem-sys-color--surface-container: #252526 !important;
+  --gem-sys-color--surface-container-high: #2d2d30 !important;
+  --gem-sys-color--surface-container-highest: #37373d !important;
+  --gem-sys-color--on-surface: #cccccc !important;
+  --gem-sys-color--on-surface-variant: #969696 !important;
+  --gem-sys-color--primary: #c8cbd0 !important;
+  --gem-sys-color--on-primary: #1e1e1e !important;
+  --gem-sys-color--primary-container: rgba(255, 255, 255, 0.1) !important;
+  --gem-sys-color--on-primary-container: #e4e4e4 !important;
+  --gem-sys-color--outline: #3c3c3c !important;
+  --gem-sys-color--outline-variant: #303031 !important;
+
+  /* GM3 / Angular Material 兼容 Token */
+  --gm3-sys-color-background: #1e1e1e !important;
+  --gm3-sys-color-surface: #1e1e1e !important;
+  --gm3-sys-color-surface-dim: #181818 !important;
+  --gm3-sys-color-surface-bright: #2d2d30 !important;
+  --gm3-sys-color-surface-container-lowest: #181818 !important;
+  --gm3-sys-color-surface-container-low: #252526 !important;
+  --gm3-sys-color-surface-container: #252526 !important;
+  --gm3-sys-color-surface-container-high: #2d2d30 !important;
+  --gm3-sys-color-surface-container-highest: #37373d !important;
+  --gm3-sys-color-on-surface: #cccccc !important;
+  --gm3-sys-color-on-surface-variant: #969696 !important;
+  --gm3-sys-color-outline: #3c3c3c !important;
+  --gm3-sys-color-outline-variant: #303031 !important;
+
+  --mat-sys-background: #1e1e1e !important;
+  --mat-sys-surface: #1e1e1e !important;
+  --mat-sys-surface-container-low: #252526 !important;
+  --mat-sys-surface-container: #252526 !important;
+  --mat-sys-surface-container-high: #2d2d30 !important;
+  --mat-sys-surface-container-highest: #37373d !important;
+  --mat-sys-on-surface: #cccccc !important;
+  --mat-app-background-color: #1e1e1e !important;
+
+  /* Bard / Gemini 语义背景变量 */
+  --bard-color-main-background: #1e1e1e !important;
+  --bard-color-sidenav-background: #252526 !important;
+  --bard-color-user-message-background: #2a2d2e !important;
+  --bard-color-input-background: #252526 !important;
+  --bard-color-code-background: #181818 !important;
+  --bard-color-surface-tint: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* 明确仅对含对话主容器的页面顶层画布与零状态容器铺设素色基底，清除光晕底图，避免误伤官方功能子页与正文容器 */
+:root:has(chat-window, chat-window-content, input-container, rich-textarea, zero-state, modular-zero-state, .zero-state-container),
+:root:has(chat-window, chat-window-content, input-container, rich-textarea, zero-state, modular-zero-state, .zero-state-container) :is(body, chat-app, bard-sidenav-container, bard-sidenav-content, main, chat-window, chat-window-content, zero-state, modular-zero-state, .zero-state-container) {
+  background-color: #1e1e1e !important;
+  background-image: none !important;
+  color: #cccccc !important;
+}
+
+zero-state::before,
+zero-state::after,
+modular-zero-state::before,
+modular-zero-state::after,
+.zero-state-container::before,
+.zero-state-container::after,
+[class*='ambient'],
+[class*='aurora'],
+[class*='halo'],
+[class*='mesh-gradient'],
+[class*='background-gradient'],
+[class*='gradient-background'],
+[class*='zero-state-background'] {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+[data-vibe-plain-bg='clear-image'] {
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-vibe-plain-before='true']::before {
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+[data-vibe-plain-after='true']::after {
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+
+[data-vibe-plain-bg='hide-glow'] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  background-image: none !important;
+  pointer-events: none !important;
+}
+
+/* 左侧导航与主画布形成克制的深灰区隔（仅对话主工作区生效） */
+:root:has(chat-window, chat-window-content, input-container, rich-textarea, zero-state, modular-zero-state, .zero-state-container) :is(bard-sidenav, side-navigation-content) {
+  background-color: #252526 !important;
+  background-image: none !important;
+  border-right: 1px solid #303031 !important;
+}
+
+/* 底部输入托盘渐隐遮罩：仅顶部 14px 自然淡出，输入框主体区域 100% 素色不透明，彻底杜绝文字透底 */
+input-container,
+.bottom-container {
+  background: linear-gradient(180deg, rgba(30, 30, 30, 0) 0%, #1e1e1e 14px, #1e1e1e 100%) !important;
+}
+
+/* 用户气泡重定义局部容器 Token 为气泡底色，使右下角展开遮罩与气泡无缝融合无黑块 */
+.user-query-bubble-with-background {
+  --gem-sys-color-surface: #2a2d2e !important;
+  --gem-sys-color--surface: #2a2d2e !important;
+  --gem-sys-color-surface-container: #2a2d2e !important;
+  --gem-sys-color--surface-container: #2a2d2e !important;
+  --gem-sys-color-surface-container-low: #2a2d2e !important;
+  --gem-sys-color--surface-container-low: #2a2d2e !important;
+  --gem-sys-color-surface-container-high: #2a2d2e !important;
+  --gem-sys-color--surface-container-high: #2a2d2e !important;
+  --gm3-sys-color-surface: #2a2d2e !important;
+  --bard-color-user-message-background: #2a2d2e !important;
+  background-color: #2a2d2e !important;
+  border: 1px solid #3c3c3c !important;
+  color: #e4e4e4 !important;
+}
+
+/* 文本层次与标题亮度 */
+.markdown,
+.markdown p,
+.markdown li,
+.model-response-text p,
+.model-response-text li {
+  color: #d4d4d4 !important;
+}
+
+.markdown h1,
+.markdown h2,
+.model-response-text h1,
+.model-response-text h2 {
+  color: #e4e4e4 !important;
+}
+
+.markdown h3,
+.markdown h4,
+.model-response-text h3,
+.model-response-text h4 {
+  color: #dcdcdc !important;
+}
+
+.markdown blockquote,
+.model-response-text blockquote {
+  border-left-color: #666970 !important;
+  color: #b4b4b4 !important;
+}
+
+:not(pre) > code {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e4 !important;
+}
+
+.markdown th {
+  background-color: #252526 !important;
+  color: #e4e4e4 !important;
+  border-bottom: 1px solid #3c3c3c !important;
+}
+
+.markdown td {
+  border-top: 1px solid #303031 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+}

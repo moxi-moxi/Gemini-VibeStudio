@@ -1,0 +1,59 @@
+{
+  "templates": [
+    {
+      "name": "GitHub MCP",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "" },
+      "description": "GitHub 仓库 / Issue / PR 管理（需填 Token）"
+    },
+    {
+      "name": "PostgreSQL (官方 MCP)",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://user:pass@127.0.0.1:5432/dbname"],
+      "env": {},
+      "description": "标准只读探查 PostgreSQL（如需 MySQL/Redis 也可通过 JSON 粘贴接入）"
+    },
+    {
+      "name": "Filesystem MCP",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "D:\\Workspace"],
+      "env": {},
+      "description": "授权目录文件读写与浏览（需替换为实际目录）"
+    },
+    {
+      "name": "Playwright MCP",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "env": {},
+      "description": "自动化浏览器交互、页面快照与前端调试"
+    },
+    {
+      "name": "Fetch 网页抓取 MCP",
+      "transport": "stdio",
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "env": {},
+      "description": "抓取网页与 API 文档并自动转为 Markdown（需 uv/uvx）"
+    },
+    {
+      "name": "Notion MCP",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@suekou/mcp-notion-server"],
+      "env": { "NOTION_API_TOKEN": "" },
+      "description": "Notion 页面读写与知识库同步（需填 Token）"
+    },
+    {
+      "name": "远程 HTTP MCP",
+      "transport": "url",
+      "url": "http://127.0.0.1:9000/mcp",
+      "headers": {},
+      "description": "任意 Streamable HTTP / SSE 远程 MCP 连接器"
+    }
+  ]
+}

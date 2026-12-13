@@ -1,0 +1,32 @@
+{
+  "proxy": {
+    "host": "127.0.0.1",
+    "port": 33006,
+    "transport": "streamableHttp",
+    "path": "/mcp"
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 33007
+  },
+  "browser": {
+    "executable": "",
+    "app_url": "https://gemini.google.com",
+    "profile_dir": "profile-electron",
+    "test_profile_dir": "state/browser-test-profile"
+  },
+  "python": {
+    "studio_venv": ".venv/Scripts/python.exe",
+    "fallback_system_python": ""
+  },
+  "workspace_roots": [],
+  "named_workspaces": {},
+  "workspace_presets": {},
+  "external_skill_dirs": [
+    "skills",
+    "~/.agents/skills",
+    "~/.workbuddy/skills",
+    "~/.codebuddy/skills"
+  ],
+  "inject_workflow_rules": true
+}

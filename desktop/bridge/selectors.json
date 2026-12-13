@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "description": "Gemini Web 语义/ARIA Fallback 选择器热配置（避免硬编码混淆类名）",
+  "inputEditor": [
+    "rich-textarea div.ql-editor[contenteditable='true']",
+    "rich-textarea [contenteditable='true']",
+    "div[role='textbox'][contenteditable='true']",
+    "textarea[aria-label]",
+    "textarea"
+  ],
+  "sendButton": [
+    "button[aria-label*='发送']",
+    "button[aria-label*='Send']",
+    "button[aria-label*='提交']",
+    "button[data-test-id='send-button']",
+    "button.send-button"
+  ],
+  "stopButton": [
+    "button[aria-label*='停止']",
+    "button[aria-label*='Stop']",
+    "button[aria-label='停止回答']",
+    "button[aria-label='Stop response']",
+    "button[data-test-id='stop-button']",
+    "button:has(mat-icon[fonticon='stop'])",
+    "button:has(mat-icon[data-mat-icon-name='stop'])",
+    "button:has(.stop-icon)",
+    "button.stop"
+  ],
+  "responseContainer": [
+    "model-response",
+    "message-content",
+    "[data-message-author-role='model']",
+    ".model-response-text"
+  ],
+  "userQueryContainer": [
+    "user-query",
+    "user-query-content",
+    "[data-message-author-role='user']"
+  ],
+  "newChatButton": [
+    "a[aria-label*='新对话']",
+    "a[aria-label*='New chat']",
+    "button[aria-label*='新对话']",
+    "button[aria-label*='New chat']"
+  ]
+}

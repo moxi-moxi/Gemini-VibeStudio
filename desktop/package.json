@@ -1,0 +1,31 @@
+{
+  "name": "gemini-vibestudio-v3-desktop",
+  "version": "3.0.0",
+  "description": "Gemini-VibeStudio 3.0 独立桌面客户端",
+  "author": "MOX",
+  "private": true,
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main/paths.js && node --check main/google-auth.js && node --check main/browser-auth-bridge.js && node --check main/backend-manager.js && node --check main/mcp-client.js && node --check main/secret-store.js && node --check main/engines/gemini-api-engine.js && node --check main/engines/openai-compat-engine.js && node --check main/workspace-brain.js && node --check main/context-references.js && node --check main/tool-router.js && node --check main/command-whitelist.js && node --check main/stream-command-runner.js && node --check main/workspace-explorer.js && node --check main/code-orchestrator.js && node --check main/diff-engine.js && node --check main/handoff-manager.js && node --check main/health-check.js && node --check main/tray.js && node --check main/command-palette.js && node --check main/mcp-ipc.js && node --check main/window.js && node --check main/index.js && node --check preload/shell-preload.js && node --check preload/gemini-preload.js && node --check preload/palette-preload.js && node --check preload/handle-preload.js && node --check bridge/bridge-parser.js && node --check bridge/bridge-core.js && node --check renderer/ui-kit.js && node --check renderer/settings-center.js && node --check renderer/code-workbench.js && node --check renderer/app.js && node --check renderer/palette.js && node --check renderer/edge-handle.js",
+    "verify:compat": "node scripts/verify-compat.mjs",
+    "verify:deepseek-replay": "node scripts/verify-deepseek-platform-replay.mjs",
+    "verify:m0": "node scripts/verify-m0.mjs",
+    "verify:m1": "node scripts/verify-m1.mjs",
+    "verify:m2": "node scripts/verify-m2.mjs",
+    "verify:m3": "node scripts/verify-m3.mjs",
+    "verify:m4": "node scripts/verify-m4.mjs",
+    "verify:m7-1": "node scripts/verify-m7-1.mjs",
+    "verify:m7-2": "node scripts/verify-m7-2.mjs",
+    "verify:m7-3": "node scripts/verify-m7-3.mjs",
+    "verify:m8": "node scripts/verify-m8.mjs",
+    "verify:e2e": "node scripts/verify-e2e-vibe-handoff.mjs",
+    "verify:electron-e2e": "node scripts/verify-electron-handoff-e2e.mjs",
+    "verify:fullstack": "node scripts/verify-vibecoding-fullstack.mjs",
+    "build:portable": "node ../scripts/build-portable.mjs",
+    "build:share": "node ../scripts/build-portable.mjs --share --zip"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}

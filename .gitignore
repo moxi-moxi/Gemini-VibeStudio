@@ -1,0 +1,30 @@
+# Node / Electron / Python 依赖与构建产物
+desktop/node_modules/
+proxy/node_modules/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 独立浏览器运行态与缓存目录（含超大测试 Profile）
+profile-electron/
+state/
+
+# 跨 Agent 本地交接状态（仅本机多端共享，不入公共仓库）
+.agent-handoff/
+
+# 本机自用配置、私有扩展与特定项目配置（克隆后可自动从 config/*.example.json 生成）
+config/*.json
+!config/policy.json
+!config/connector-templates.json
+!config/*.example.json
+config/projects/
+mcp/servers/ext_*/
+!mcp/servers/ext_office/
+
+# 日志、快捷方式与操作系统临时文件
+*.log
+*.lnk
+.DS_Store
+Thumbs.db

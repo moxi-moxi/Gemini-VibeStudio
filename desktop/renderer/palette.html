@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>命令面板</title>
+  <link rel="stylesheet" href="./palette.css" />
+</head>
+<body>
+  <div class="palette-shell">
+    <div class="palette-search-row">
+      <svg class="search-icon" viewBox="0 0 16 16" width="15" height="15" fill="none">
+        <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <input id="searchInput" type="text" placeholder="搜索命令、项目名称或快捷键..." autocomplete="off" />
+      <button type="button" id="btnClearSearch" class="clear-btn" hidden title="清空搜索" aria-label="清空搜索">×</button>
+      <button type="button" id="btnEscClose" class="esc-hint" title="关闭命令面板">ESC</button>
+    </div>
+
+    <div class="palette-list" id="commandList"></div>
+
+    <div class="palette-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 执行</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+      <span id="matchCount" class="palette-count"></span>
+    </div>
+  </div>
+  <script src="./palette.js"></script>
+</body>
+</html>

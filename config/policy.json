@@ -1,0 +1,104 @@
+{
+  "mode": "turbo",
+  "allow_commands": [
+    "rtk",
+    "git",
+    "npm",
+    "npx",
+    "pnpm",
+    "node",
+    "python",
+    "pip",
+    "pytest",
+    "mvn",
+    "java",
+    "javac",
+    "rg"
+  ],
+  "forbidden_shell_tokens": [
+    "&",
+    "|",
+    ";",
+    ">",
+    "<",
+    "`",
+    "$(",
+    "\n",
+    "\r"
+  ],
+  "git_policy": {
+    "read_only_subcommands": [
+      "status",
+      "diff",
+      "log",
+      "show",
+      "blame",
+      "branch",
+      "rev-parse",
+      "ls-files",
+      "remote",
+      "describe",
+      "shortlog",
+      "stash list"
+    ],
+    "local_write_subcommands": [
+      "add",
+      "commit",
+      "switch",
+      "checkout",
+      "stash",
+      "restore",
+      "mv",
+      "rm",
+      "tag",
+      "merge",
+      "cherry-pick",
+      "init",
+      "clone",
+      "fetch",
+      "pull"
+    ],
+    "blocked_patterns": [
+      "push\\s+.*(--force|-f\\b)",
+      "reset\\s+--hard",
+      "clean\\s+.*-[a-z]*f",
+      "branch\\s+.*-D\\b",
+      "filter-branch",
+      "reflog\\s+expire",
+      "gc\\s+--prune"
+    ],
+    "allow_push": false
+  },
+  "shell_policy": {
+    "enabled": true,
+    "require_audit": true,
+    "blocked_patterns": [
+      "(?i)-enc(odedcommand)?\\b",
+      "(?i)\\biex\\b",
+      "(?i)invoke-expression",
+      "(?i)invoke-webrequest[^\\n]*\\|",
+      "(?i)downloadstring",
+      "(?i)format-volume",
+      "(?i)stop-computer",
+      "(?i)restart-computer",
+      "(?i)\\breg\\s+(add|delete|import)",
+      "(?i)\\bHK(LM|CU|CR|U|CC):",
+      "(?i)set-executionpolicy",
+      "(?i)new-service|remove-service|sc\\s+(create|delete)",
+      "(?i)\\bdiskpart\\b|\\bbcdedit\\b|\\bcipher\\s+/w"
+    ]
+  },
+  "post_edit_hooks": {
+    "enabled": true,
+    "extensions": [
+      ".py",
+      ".json",
+      ".yaml",
+      ".yml",
+      ".xml"
+    ]
+  },
+  "max_output_chars": 16000,
+  "head_chars": 4000,
+  "tail_chars": 11500
+}

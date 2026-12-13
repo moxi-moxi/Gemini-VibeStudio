@@ -1,0 +1,13 @@
+mcp>=1.20,<2
+pyyaml
+python-docx
+openpyxl
+pypdf
+python-pptx
+Pillow
+pypdfium2
+markdown
+uvicorn
+starlette
+xlsxwriter
+pywin32; sys_platform == "win32"

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "id": "core-coder",
+      "name": "核心代码工具",
+      "category": "core",
+      "enabled": true,
+      "description": "多工作区读写/搜索/大纲/批量读/编辑/交接单/技能/剪贴板与压缩包",
+      "transport": "stdio",
+      "command": "${STUDIO_ROOT}/.venv/Scripts/python.exe",
+      "args": [
+        "${STUDIO_ROOT}/mcp/servers/core_coder/server.py"
+      ],
+      "env": {
+        "STUDIO_ROOT": "${STUDIO_ROOT}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "id": "core-exec",
+      "name": "核心执行工具",
+      "category": "core",
+      "enabled": true,
+      "description": "run_command / run_shell / 后台任务 / Git 检查点 / 本地 HTTP / 端口诊断",
+      "transport": "stdio",
+      "command": "${STUDIO_ROOT}/.venv/Scripts/python.exe",
+      "args": [
+        "${STUDIO_ROOT}/mcp/servers/core_exec/server.py"
+      ],
+      "env": {
+        "STUDIO_ROOT": "${STUDIO_ROOT}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "id": "ext-office",
+      "name": "办公文档/图片/OCR",
+      "category": "builtin-ext",
+      "enabled": true,
+      "description": "Word/Excel/PPT/PDF 读写、HTML/Markdown 转 PDF、docx 转 PDF、OCR、图片处理",
+      "transport": "stdio",
+      "command": "${STUDIO_ROOT}/.venv/Scripts/python.exe",
+      "args": [
+        "${STUDIO_ROOT}/mcp/servers/ext_office/server.py"
+      ],
+      "env": {
+        "STUDIO_ROOT": "${STUDIO_ROOT}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    {
+      "id": "ext-browser",
+      "name": "浏览器实测(DevTools)",
+      "category": "builtin-ext",
+      "enabled": true,
+      "description": "前端页面调试：Console/网络/截图（独立测试 Profile，不影响 Gemini 登录态）",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "${STUDIO_ROOT}/proxy/node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "--userDataDir",
+        "${STUDIO_ROOT}/state/browser-test-profile",
+        "--usageStatistics=false",
+        "--categoryMemory=false"
+      ],
+      "env": {}
+    },
+    {
+      "id": "ext-agy-memory",
+      "name": "Antigravity 记忆黑板",
+      "category": "builtin-ext",
+      "enabled": false,
+      "description": "直连 Antigravity 的 Project Blackboard 与历史会话，实现与 Antigravity 来回迁移",
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "${USER_HOME}/.gemini/config/plugins/agy-memory/dist/mcp-server.mjs"
+      ],
+      "env": {}
+    }
+  ]
+}

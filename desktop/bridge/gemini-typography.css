@@ -1,0 +1,135 @@
+/*
+ * Gemini 专业中英文阅读排版与代码字体规范（独立于色彩主题，仅作用于 gemini.google.com）
+ * 严格约束：
+ * 1. 严禁修改 .ql-editor 行高或外层多级容器边框，避免输入框裁切或套娃线框
+ * 2. 严禁使用会重置左右 margin:auto 的 margin 四值简写，严禁覆盖原生 ul/ol padding-left 缩进
+ */
+
+html,
+body,
+chat-app,
+bard-sidenav-container,
+bard-sidenav-content,
+main {
+  font-family: 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 专业正文排版：克制字号、清晰行高、保留原生居中与缩进 */
+.markdown,
+.markdown p,
+.markdown li,
+.model-response-text p,
+.model-response-text li,
+.query-text,
+.query-text p {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.markdown p,
+.markdown li,
+.model-response-text p,
+.model-response-text li {
+  margin-top: 0.42em !important;
+  margin-bottom: 0.42em !important;
+}
+
+.markdown ul,
+.markdown ol,
+.model-response-text ul,
+.model-response-text ol {
+  margin-top: 0.4em !important;
+  margin-bottom: 0.6em !important;
+}
+
+.markdown h1,
+.model-response-text h1 {
+  font-size: 1.32em !important;
+  line-height: 1.36 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  margin-top: 0.9em !important;
+  margin-bottom: 0.44em !important;
+}
+
+.markdown h2,
+.model-response-text h2 {
+  font-size: 1.18em !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  margin-top: 0.8em !important;
+  margin-bottom: 0.38em !important;
+}
+
+.markdown h3,
+.model-response-text h3 {
+  font-size: 1.06em !important;
+  line-height: 1.45 !important;
+  font-weight: 600 !important;
+  margin-top: 0.68em !important;
+  margin-bottom: 0.32em !important;
+}
+
+.markdown h4,
+.model-response-text h4 {
+  font-size: 1em !important;
+  line-height: 1.45 !important;
+  font-weight: 600 !important;
+  margin-top: 0.55em !important;
+  margin-bottom: 0.28em !important;
+}
+
+.markdown blockquote,
+.model-response-text blockquote {
+  margin-top: 0.6em !important;
+  margin-bottom: 0.6em !important;
+  padding-left: 12px !important;
+  border-left: 3px solid rgba(128, 128, 128, 0.38) !important;
+}
+
+/* 专业等宽代码排版 */
+pre,
+code,
+.code-block code {
+  font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'Microsoft YaHei UI', 'PingFang SC', monospace !important;
+  font-size: 12.5px !important;
+  line-height: 1.58 !important;
+  font-variant-ligatures: contextual;
+}
+
+:not(pre) > code {
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+  font-size: 0.9em !important;
+  vertical-align: baseline !important;
+}
+
+/* 表格简洁舒适可读（保留左右 margin 原生流式对齐） */
+.markdown table {
+  border-collapse: collapse !important;
+  font-size: 13px !important;
+  margin-top: 0.65em !important;
+  margin-bottom: 0.65em !important;
+}
+
+.markdown th,
+.markdown td {
+  padding: 7px 11px !important;
+}
+
+/* 极简超细滚动条几何尺度 */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+}
